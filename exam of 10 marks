@@ -1,0 +1,59 @@
+// Question 1
+let nums = [2, 7, 11, 15];
+let target = 9;
+
+function twoSum(nums, target) {
+    for (let i = 0; i < nums.length; i++) {
+        for (let j = i + 1; j < nums.length; j++) {
+            if (nums[i] + nums[j] === target) {
+                return [i, j];
+            }
+        }
+    }
+}
+console.log(twoSum(nums, target));
+
+// Question 2
+let suck = "abcabcbb";
+function lengthOfLongestSubstring(suck) {
+    let set = new Set();
+    let left = 0;
+    let maxLength = 0;
+
+    for (let right = 0; right < suck.length; right++) {
+        while (set.has(suck[right])) {
+            set.delete(suck[left]);
+            left++;
+        }   
+        set.add(suck[right]);
+        maxLength = Math.max(maxLength, right - left + 1);
+    }
+    return maxLength;
+}
+console.log(lengthOfLongestSubstring(suck));
+
+// Question 3
+let cherry = [4, 5, 2, 25];
+function nextGreaterEle(cherry) {
+    let result = [];
+
+    for (let i = 0; i < cherry.length; i++) {
+        let next = -1;
+        for (let j = i + 1; j < cherry.length; j++) {
+            if (cherry[j] > cherry[i]) {
+                next = cherry[j];
+                break;
+            }
+        }
+        result.push(next);
+    }
+    return result;
+}
+console.log(nextGreaterEle(cherry));
+
+// Question 4
+let input: "abcd";
+function reverseString(input) {
+    let input = s.split("");
+    let left = 0;
+    let right = input.length - 1;
